@@ -210,9 +210,12 @@ func DefaultSecurityContext() *corev1.SecurityContext {
 	dropCapability := []corev1.Capability{"ALL"}
 	varFalse := false
 	varTrue := true
+	varUID := new(int64)
+	*varUID = 65532
 	sc := &corev1.SecurityContext{
 		AllowPrivilegeEscalation: &varFalse,
 		Privileged:               &varFalse,
+		RunAsUser:                varUID,
 		Capabilities: &corev1.Capabilities{
 			Drop: dropCapability,
 		},
